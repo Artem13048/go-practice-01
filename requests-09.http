@@ -1,0 +1,41 @@
+### ПР № 8: запросы для VS Code REST Client / IntelliJ HTTP Client
+### Запустите сервер на http://localhost:8080
+
+### HTTP 200
+GET http://localhost:8080/health
+
+### HTTP 200, поначалу []
+GET http://localhost:8080/tasks
+
+### HTTP 201
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{"title":"Изучить HTTP","priority":2}
+
+### Задача появилась в списке
+GET http://localhost:8080/tasks
+
+### HTTP 400: неверный приоритет
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{"title":"Ошибка","priority":9}
+
+### HTTP 400: неизвестное поле
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{"title":"Ошибка","priority":2,"admin":true}
+
+### HTTP 415: неверный Content-Type
+POST http://localhost:8080/tasks
+Content-Type: text/plain
+
+{"title":"Ошибка","priority":2}
+
+### HTTP 405: метод не поддерживается
+PUT http://localhost:8080/tasks
+
+### HTTP 404: такого пути нет
+GET http://localhost:8080/unknown
